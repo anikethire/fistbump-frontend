@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07a76f">
+  <meta name="description" content="Identify, reuse, and recycle items properly with RecycleBuddy">
+  <title>RecycleBuddy — Identify • Reuse • Recycle</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">
+          <div class="logo-spinner">♻️</div>
+          <h2>RecycleBuddy</h2>
+        </div>
+        <div class="loading-progress">
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+          <span>Loading eco-friendly tips...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="hidden">
+      <header class="app-header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">♻️</div>
+          <div>
+            <h1>RecycleBuddy</h1>
+            <p class="tag">Tell it. Reuse it. Drop it right.</p>
+          </div>
+        </div>
+        <nav>
+          <button id="btn-favorites" class="btn small nav-btn" data-panel="favorites-panel">
+            <span class="icon">⭐</span> Favorites
+          </button>
+          <button id="btn-local" class="btn small nav-btn" data-panel="local-panel">
+            <span class="icon">📍</span> Local Info
+          </button>
+          <button id="btn-menu" class="btn small menu-toggle">
+            <span class="icon">☰</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu hidden">
+        <div class="mobile-menu-content">
+          <button class="mobile-menu-close">✕</button>
+          <div class="mobile-nav">
+            <button class="mobile-nav-item" data-panel="favorites-panel">
+              <span class="icon">⭐</span> Favorites
+            </button>
+            <button class="mobile-nav-item" data-panel="local-panel">
+              <span class="icon">📍</span> Local Info
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <main>
+        <section class="hero">
+          <div class="hero-card">
+            <div class="search-container">
+              <div class="search-icon">🔍</div>
+              <input id="search" type="search" placeholder="Type item (eg. plastic bottle, orange peel) or paste image URL..." autocomplete="off">
+              <button id="btn-clear" class="btn-clear hidden">✕</button>
+            </div>
+            <div class="hero-actions">
+              <button id="btn-search" class="btn primary">
+                <span class="icon">🔍</span> Identify
+              </button>
+              <button id="btn-random" class="btn alt">
+                <span class="icon">🎲</span> Surprise me
+              </button>
+              <button id="btn-camera" class="btn alt camera-btn">
+                <span class="icon">📷</span> Camera
+              </button>
+            </div>
+            <p class="hint">Or click an example: 
+              <a href="#" class="example" data-term="orange peel">orange peel</a> · 
+              <a href="#" class="example" data-term="battery">battery</a> · 
+              <a href="#" class="example" data-term="glass bottle">glass bottle</a>
+            </p>
+          </div>
+        </section>
+
+        <section id="results" class="results-pane hidden">
+          <!-- Result card injected here -->
+        </section>
+
+        <section id="library" class="library">
+          <div class="section-header">
+            <h2>Upcycle Ideas</h2>
+            <button id="btn-shuffle" class="btn small shuffle-btn">
+              <span class="icon">🔀</span> Shuffle
+            </button>
+          </div>
+          <div id="library-list" class="grid"></div>
+        </section>
+
+        <section id="local-panel" class="panel hidden">
+          <div class="section-header">
+            <h2>Local Rules & Pickup</h2>
+            <div class="local-actions">
+              <select id="city-select"></select>
+              <button id="btn-edit-local" class="btn small">
+                <span class="icon">✏️</span> Edit / Add
+              </button>
+              <button id="btn-export-local" class="btn small alt">
+                <span class="icon">📤</span> Export
+              </button>
+            </div>
+          </div>
+          <div id="local-content"></div>
+        </section>
+
+        <section id="favorites-panel" class="panel hidden">
+          <div class="section-header">
+            <h2>Favorites</h2>
+            <button id="btn-clear-favorites" class="btn small alt">
+              <span class="icon">🗑️</span> Clear All
+            </button>
+          </div>
+          <div id="favorites-list" class="grid"></div>
+          <div id="empty-favorites" class="empty-state hidden">
+            <div class="empty-icon">⭐</div>
+            <h3>No favorites yet</h3>
+            <p>Start by searching for items and adding them to your favorites!</p>
+          </div>
+        </section>
+
+        <!-- Camera Modal -->
+        <div id="camera-modal" class="modal hidden">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Take a Photo</h3>
+              <button class="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+              <div id="camera-container">
+                <video id="camera-video" autoplay playsinline></video>
+                <canvas id="camera-canvas" class="hidden"></canvas>
+                <div id="camera-overlay" class="camera-overlay">
+                  <div class="focus-box"></div>
+                </div>
+              </div>
+              <div class="camera-controls">
+                <button id="btn-capture" class="btn primary">
+                  <span class="icon">📸</span> Capture
+                </button>
+                <button id="btn-retake" class="btn alt hidden">
+                  <span class="icon">🔄</span> Retake
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Local Info Modal -->
+        <div id="edit-local-modal" class="modal hidden">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Edit Local Information</h3>
+              <button class="modal-close">✕</button>
+            </div>
+            <div class="modal-body">
+              <form id="local-form">
+                <div class="form-group">
+                  <label for="city-name">City Name</label>
+                  <input type="text" id="city-name" required>
+                </div>
+                <div class="form-group">
+                  <label for="pickup-schedule">Pickup Schedule (one per line)</label>
+                  <textarea id="pickup-schedule" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="recycling-centers">Recycling Centers (one per line)</label>
+                  <textarea id="recycling-centers" rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary">Save</button>
+                  <button type="button" class="btn alt modal-cancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>RecycleBuddy</h4>
+            <p>Making waste management smarter and more sustainable</p>
+          </div>
+          <div class="footer-section">
+            <h4>Features</h4>
+            <ul>
+              <li>Item Identification</li>
+              <li>Upcycling Ideas</li>
+              <li>Local Recycling Info</li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Credits</h4>
+            <p>Made with <span class="heart">♥</span> by <strong>Aniket Sunil Hire</strong></p>
+            <p>MET Institute of Management, Nashik</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>RecycleBuddy — Advanced PWA Demo • Data is local; update `data/items.json` for more items.</small>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/tf-model.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('SW registered successfully'))
+        .catch(err => console.warn('SW registration failed:', err));
+    }
+  </script>
+</body>
+</html>

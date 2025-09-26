@@ -1,0 +1,12 @@
+ 
+{
+  "name": "Default City",
+  "pickup": [
+    "Monday: Dry waste (7–9 AM)",
+    "Thursday: Wet waste (7–9 AM)"
+  ],
+  "centers": [
+    "Community Recycling Center, Main St.",
+    "Hazardous Waste Drop-off, Industrial Road"
+  ]
+}

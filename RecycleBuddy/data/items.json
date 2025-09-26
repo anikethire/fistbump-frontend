@@ -1,0 +1,130 @@
+  
+[
+  {
+    "id": "orange-peel",
+    "name": "Orange Peel",
+    "disposal": "Wet / Compostable",
+    "notes": "Best composted. Can also be dried for multiple uses.",
+    "upcycle": [
+      "Dry peels for 7 days → crush → mix with soil as natural fertilizer.",
+      "Soak peels in vinegar for 10 days → natural citrus cleaner.",
+      "Keep dried peels in cupboards as natural insect repellent."
+    ],
+    "tags": ["organic", "kitchen", "compost"]
+  },
+  {
+    "id": "plastic-bottle",
+    "name": "Plastic Bottle",
+    "disposal": "Recyclable (Dry Waste)",
+    "notes": "Rinse and dry before putting into recycling bin.",
+    "upcycle": [
+      "Cut bottle → use as plant pot or self-watering planter.",
+      "Turn into a bird feeder with small holes and seeds.",
+      "Use for DIY storage containers."
+    ],
+    "tags": ["plastic", "recyclable"]
+  },
+  {
+    "id": "glass-jar",
+    "name": "Glass Jar",
+    "disposal": "Recyclable",
+    "notes": "Wash and remove labels before recycling.",
+    "upcycle": [
+      "Use as spice jars or pantry storage.",
+      "Turn into a candle holder with paint and decoration.",
+      "DIY terrarium for small plants."
+    ],
+    "tags": ["glass", "recyclable"]
+  },
+  {
+    "id": "banana-peel",
+    "name": "Banana Peel",
+    "disposal": "Wet / Compostable",
+    "notes": "Break into pieces to speed up composting.",
+    "upcycle": [
+      "Blend peel with water → liquid fertilizer.",
+      "Rub inside of peel on leather shoes to shine.",
+      "Dry and grind → add to soil as potassium boost."
+    ],
+    "tags": ["organic", "compost", "fertilizer"]
+  },
+  {
+    "id": "newspaper",
+    "name": "Newspaper",
+    "disposal": "Recyclable",
+    "notes": "Bundle separately before giving to recycler.",
+    "upcycle": [
+      "Use for wrapping gifts in eco-friendly way.",
+      "Shred for pet bedding or compost carbon layer.",
+      "DIY paper bags."
+    ],
+    "tags": ["paper", "recyclable"]
+  },
+  {
+    "id": "aluminum-can",
+    "name": "Aluminum Can",
+    "disposal": "Recyclable",
+    "notes": "Crush to save space before recycling.",
+    "upcycle": [
+      "Paint and use as pen stand or small planter.",
+      "DIY wind chimes with multiple cans.",
+      "Use in kids’ crafts for robots or models."
+    ],
+    "tags": ["metal", "recyclable"]
+  },
+  {
+    "id": "battery",
+    "name": "Battery (AA/AAA)",
+    "disposal": "Hazardous / E-waste",
+    "notes": "Never throw in regular bin. Drop at e-waste collection center.",
+    "upcycle": [
+      "Avoid reuse. Consider rechargeable batteries instead."
+    ],
+    "tags": ["battery", "ewaste", "hazardous"]
+  },
+  {
+    "id": "toothbrush",
+    "name": "Plastic Toothbrush",
+    "disposal": "Non-Recyclable Plastic",
+    "notes": "Most municipalities classify as non-recyclable. Try bamboo alternative.",
+    "upcycle": [
+      "Use old toothbrush for cleaning small corners.",
+      "Use for scrubbing bike chains or tools."
+    ],
+    "tags": ["plastic", "nonrecyclable"]
+  },
+  {
+    "id": "milk-carton",
+    "name": "Milk Carton (Tetra Pak)",
+    "disposal": "Recyclable (Special Facilities)",
+    "notes": "Rinse before disposal. Needs special recycling facilities.",
+    "upcycle": [
+      "Cut open and use as drawer organizer.",
+      "DIY birdhouse or seedling planter."
+    ],
+    "tags": ["tetrapak", "recyclable"]
+  },
+  {
+    "id": "light-bulb",
+    "name": "Light Bulb (Incandescent/LED)",
+    "disposal": "Hazardous / E-waste",
+    "notes": "Do not throw with glass bottles. Drop at e-waste bins.",
+    "upcycle": [
+      "Turn into a mini plant terrarium (remove filament).",
+      "Decorative DIY oil lamp (careful with safety)."
+    ],
+    "tags": ["glass", "ewaste", "hazardous"]
+  },
+  {
+    "id": "cloth",
+    "name": "Old Clothes",
+    "disposal": "Recyclable / Donate",
+    "notes": "Donate if wearable. Recycle if torn.",
+    "upcycle": [
+      "Cut into cleaning rags.",
+      "Patchwork quilt or cushion covers.",
+      "DIY reusable shopping bag."
+    ],
+    "tags": ["fabric", "donate", "reuse"]
+  }
+]
